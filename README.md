@@ -13,7 +13,7 @@ Showcase website for a hair, barber and beauty salon. Napeline is a concept salo
 | Styling | Tailwind CSS 4, Ysabeau and Hanken Grotesk fonts |
 | 3D and animation | three.js (the hair in the hero), Motion, CSS scroll-driven animations |
 | Interface parts | Base UI (menus, dropdowns, slider), Lucide icons |
-| Images | Files in `public/images`, sized by the Next.js image optimiser |
+| Images | AVIF files made ahead of time with sharp, so the host converts nothing |
 | Tests and checks | Vitest 5, ESLint 10 |
 | Hosting | Vercel |
 
@@ -30,6 +30,7 @@ npm run dev     # http://localhost:3000
 | --- | --- |
 | `npm test` | Tests for the booking times |
 | `npm run typecheck` / `npm run lint` | Static checks |
+| `npm run photos` | Makes the smaller AVIF sizes after you change a photo |
 | `npm run build && npm start` | Production build |
 
 ## Put it on Vercel
@@ -49,7 +50,7 @@ Every push to `main` then updates the site. Search engine tags and the sitemap p
 | Lookbook, journal, reviews | `src/content/looks.ts`, `journal.ts`, `reviews.ts` |
 | Department pages | `src/lib/departments.ts` |
 | Legal pages | `src/lib/legal.ts` |
-| Photos | Replace the file in `public/images`, keeping its name |
+| Photos | Replace the file in `public/images`, keeping its name, then run `npm run photos` |
 
 Free times come from a made-up diary in `src/lib/booking/availability.ts`, based on each person's working days.
 

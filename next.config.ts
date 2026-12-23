@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import widths from "./src/lib/image-widths.json";
 
 const dev = process.env.NODE_ENV !== "production";
 
@@ -19,7 +20,7 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts", imageSizes: widths.slice(0, 2), deviceSizes: widths.slice(2) },
   // The on-disk dev cache stalls for tens of seconds while compacting on slower drives.
   experimental: { turbopackFileSystemCacheForDev: false },
   turbopack: {
@@ -39,6 +40,8 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
+      // Returning visitors keep the photos for a day instead of asking again on every page.
+      { source: "/images/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
     ];
   },
 };
