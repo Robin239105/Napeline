@@ -1,0 +1,331 @@
+{
+  "hero.jpg": {
+    "source": "https://unsplash.com/photos/woman-looking-down-VfOw1B-y_rQ",
+    "author": "Suhyeon Choi",
+    "alt": "Woman with a glossy black chin-length bob looking down, nape visible above a coral-red blouse",
+    "width": 1333,
+    "height": 1800
+  },
+  "salon-interior.jpg": {
+    "source": "https://unsplash.com/photos/a-hair-salon-with-chairs-and-mirrors-pb1Ajy_QUeE",
+    "author": "Tile Merchant Ireland",
+    "alt": "Row of taupe salon chairs facing arched mirrors on slatted wood panels, with a marble-effect floor",
+    "width": 1800,
+    "height": 1201
+  },
+  "salon-detail.jpg": {
+    "source": "https://unsplash.com/photos/a-hair-salon-with-chairs-and-mirrors-on-the-wall-qnppqw_4Cw0",
+    "author": "Tile Merchant Ireland",
+    "alt": "Taupe styling chair in front of a tall arched mirror and oak shelf on a marble-effect floor",
+    "width": 1201,
+    "height": 1800
+  },
+  "tools.jpg": {
+    "source": "https://unsplash.com/photos/a-group-of-scissors-and-a-wallet-IcIezOAw4hg",
+    "author": "Amr Taha™",
+    "alt": "Combs, cutting scissors, thinning scissors and brushes laid out on a wooden counter",
+    "width": 1800,
+    "height": 1200
+  },
+  "about.jpg": {
+    "source": "https://unsplash.com/photos/woman-holding-hair-dryer-WXmHwPcFamo",
+    "author": "Adam Winger",
+    "alt": "Smiling stylist blow-drying a client's short brown bob with a paddle brush in a bright salon",
+    "width": 1800,
+    "height": 1202
+  },
+  "contact.jpg": {
+    "source": "https://unsplash.com/photos/a-room-with-a-bunch-of-chairs-and-mirrors-g2u8gq5XcwE",
+    "author": "Tile Merchant Ireland",
+    "alt": "Salon reception desk with fresh flowers, styling chairs, arched mirrors and backwash basins",
+    "width": 1800,
+    "height": 1201
+  },
+  "cat-hair.jpg": {
+    "source": "https://unsplash.com/photos/person-wearing-black-top-W6cwaL7PMSw",
+    "author": "\"Jessie Dee\" Dabrowski www.jessiedee.net",
+    "alt": "Back view of long, layered blonde highlighted hair over a navy salon cape",
+    "width": 1200,
+    "height": 1800
+  },
+  "cat-barber.jpg": {
+    "source": "https://unsplash.com/photos/man-cutting-hair-man--sRVfY0f2d8",
+    "author": "Obi",
+    "alt": "Barber in black gloves working on a client's curly high-top with faded sides",
+    "width": 1354,
+    "height": 1800
+  },
+  "cat-beauty.jpg": {
+    "source": "https://unsplash.com/photos/a-person-receiving-a-facial-treatment-RbIcMsh0NSk",
+    "author": "kimia kazemi",
+    "alt": "Close-up of a face mask being applied to a client lying down during a facial",
+    "width": 1200,
+    "height": 1800
+  },
+  "svc-cut-and-finish.jpg": {
+    "source": "https://unsplash.com/photos/a-woman-cutting-another-womans-hair-with-scissors-V2HDOQTJh3o",
+    "author": "Farhad Ibrahimzade",
+    "alt": "Hands trimming the ends of long, wet dark hair with scissors and a comb",
+    "width": 1800,
+    "height": 1238
+  },
+  "svc-restyle.jpg": {
+    "source": "https://unsplash.com/photos/a-woman-with-blonde-hair-wearing-a-necklace-aJBxwaTrafE",
+    "author": "Christian Werther",
+    "alt": "Profile of a woman with a choppy blonde mullet and lilac streaks, wearing gold necklaces",
+    "width": 1800,
+    "height": 1273
+  },
+  "svc-curl-cut.jpg": {
+    "source": "https://unsplash.com/photos/a-woman-getting-her-hair-cut-by-a-man-9MwT6PkKyEg",
+    "author": "sophia man",
+    "alt": "Stylist's tattooed hand shaping a client's dark shoulder-length curls",
+    "width": 1800,
+    "height": 1200
+  },
+  "svc-blow-dry.jpg": {
+    "source": "https://unsplash.com/photos/hairstylist-blow-drying-client-hair-FkAZqQJTbXM",
+    "author": "Adam Winger",
+    "alt": "Stylist blow-drying a client's blonde-brown hair around a round brush",
+    "width": 1800,
+    "height": 1202
+  },
+  "svc-balayage.jpg": {
+    "source": "https://unsplash.com/photos/hairstylist-curling-hair-in-salon-wSpkThmoZQc",
+    "author": "Giorgio Trovato",
+    "alt": "Stylist curling long brown hair with blonde balayage lengths in a salon",
+    "width": 1800,
+    "height": 1200
+  },
+  "svc-full-colour.jpg": {
+    "source": "https://unsplash.com/photos/red-haired-woman-with-red-hair-XZvyT2u04i8",
+    "author": "engin akyurt",
+    "alt": "Woman with a sleek, vivid red and copper bob against a black background",
+    "width": 1800,
+    "height": 1200
+  },
+  "svc-gloss-treatment.jpg": {
+    "source": "https://unsplash.com/photos/a-woman-getting-her-hair-washed-with-a-hair-dryer-CigwKUh0nz4",
+    "author": "QUENTIN Mahe",
+    "alt": "Treatment being poured from a bottle onto a client's wet hair at the basin",
+    "width": 1800,
+    "height": 1200
+  },
+  "svc-classic-cut.jpg": {
+    "source": "https://unsplash.com/photos/man-in-black-and-white-shirt-Sb5TuW7Nr1o",
+    "author": "Agustin Fernandez",
+    "alt": "Barber cutting a man's wet dark hair with scissors over a comb",
+    "width": 1800,
+    "height": 1202
+  },
+  "svc-skin-fade.jpg": {
+    "source": "https://unsplash.com/photos/a-man-getting-his-haircut-1Wxm71sR51s",
+    "author": "William Argueta",
+    "alt": "Close-up of a trimmer lining up the hairline above a short skin fade",
+    "width": 1800,
+    "height": 1202
+  },
+  "svc-beard-trim.jpg": {
+    "source": "https://unsplash.com/photos/barber-trimming-beard-in-salon-4k60yfGy7fU",
+    "author": "Mr Shave",
+    "alt": "Barber trimming the edge of a man's full ginger beard with scissors",
+    "width": 1800,
+    "height": 1296
+  },
+  "svc-hot-towel-shave.jpg": {
+    "source": "https://unsplash.com/photos/a-man-getting-his-hair-cut-in-a-barber-shop-C4FeJ_3fmdo",
+    "author": "Mathias Reding",
+    "alt": "Barber pressing a hot white towel over a reclined client's face in a barbershop",
+    "width": 1800,
+    "height": 1138
+  },
+  "svc-brow-shape.jpg": {
+    "source": "https://unsplash.com/photos/closeup-photography-of-womans-face-cowLgyb63c4",
+    "author": "Rune Enstad",
+    "alt": "Woman with closed eyes having her eyebrow shaped by threading",
+    "width": 1800,
+    "height": 1201
+  },
+  "svc-lash-lift.jpg": {
+    "source": "https://unsplash.com/photos/a-woman-getting-her-eyebrows-done-by-a-professional-makeup-artist-U88HKDGynE4",
+    "author": "nastiia nikitenko",
+    "alt": "Technician working on a client's lashes over a mint silicone lift shield",
+    "width": 1800,
+    "height": 1200
+  },
+  "svc-gel-manicure.jpg": {
+    "source": "https://unsplash.com/photos/a-persons-hands-with-painted-nails-IYa5Dnj9qWE",
+    "author": "Stefan Lehner",
+    "alt": "Nail technician brushing pale pink polish onto a client's nails",
+    "width": 1800,
+    "height": 1198
+  },
+  "svc-signature-facial.jpg": {
+    "source": "https://unsplash.com/photos/man-in-white-crew-neck-shirt-1K2iQQM31D0",
+    "author": "Adetayo Adefala",
+    "alt": "Woman in a white headband relaxing with glowing skin during a facial",
+    "width": 1800,
+    "height": 1200
+  },
+  "svc-occasion-makeup.jpg": {
+    "source": "https://unsplash.com/photos/a-woman-getting-her-makeup-done-by-a-professional-makeup-artist-COw7nliM18A",
+    "author": "Phillippe Mari",
+    "alt": "Makeup artist applying pink lip colour to a woman with short sculpted hair",
+    "width": 1800,
+    "height": 1200
+  },
+  "team-1.jpg": {
+    "source": "https://unsplash.com/photos/woman-in-beige-jumpsuit-smiling-sitting-on-a-stool-IxacjtwPdGM",
+    "author": "Centre for Ageing Better",
+    "alt": "Smiling woman with dark hair pinned up, hoop earrings and a cream utility shirt",
+    "width": 1433,
+    "height": 1800
+  },
+  "team-2.jpg": {
+    "source": "https://unsplash.com/photos/man-taking-selfie-Iz22pp05S4w",
+    "author": "Timothy Barlin",
+    "alt": "Man with a close-shaved head in a denim apron with leather straps",
+    "width": 1200,
+    "height": 1800
+  },
+  "team-3.jpg": {
+    "source": "https://unsplash.com/photos/smiling-woman-in-plaid-shirt-1B6u5vhDxJU",
+    "author": "Vitaly Gariev",
+    "alt": "Smiling woman with long dark wavy hair and a pale checked shirt against a dark green background",
+    "width": 1013,
+    "height": 1800
+  },
+  "team-4.jpg": {
+    "source": "https://unsplash.com/photos/smiling-man-in-black-t-shirt-NbZC1TPiO_o",
+    "author": "Ernest Flowers",
+    "alt": "Smiling man with short dark hair and round glasses in a black T-shirt",
+    "width": 1440,
+    "height": 1800
+  },
+  "team-5.jpg": {
+    "source": "https://unsplash.com/photos/a-woman-wearing-a-brown-shirt-and-black-skirt-hjk3O_x_mxg",
+    "author": "joan m",
+    "alt": "Woman with short dark curls, beaded jewellery and a burgundy satin shirt",
+    "width": 1322,
+    "height": 1800
+  },
+  "team-6.jpg": {
+    "source": "https://unsplash.com/photos/a-man-with-a-beard-and-white-shirt-A_X5mJK5nJ4",
+    "author": "lucas Favre",
+    "alt": "Man with tied-back hair and a full beard in a white T-shirt, arms crossed",
+    "width": 1228,
+    "height": 1800
+  },
+  "team-7.jpg": {
+    "source": "https://unsplash.com/photos/young-woman-with-long-brown-hair-wearing-a-black-shirt-UZmSn5GaSWY",
+    "author": "Beatriz Cattel",
+    "alt": "Woman with a long brown ponytail and a black leather shirt, smiling softly",
+    "width": 1200,
+    "height": 1800
+  },
+  "look-1.jpg": {
+    "source": "https://unsplash.com/photos/woman-in-black-turtleneck-shirt-yuahvgxIXjE",
+    "author": "Mathilde Langevin",
+    "alt": "Profile of a woman with a soft strawberry-blonde bob and fringe, wearing a black roll-neck",
+    "width": 1200,
+    "height": 1800
+  },
+  "look-2.jpg": {
+    "source": "https://unsplash.com/photos/woman-with-red-lipstick-and-black-hair-TWEoISk5WoI",
+    "author": "Silas Hao",
+    "alt": "Woman with very long, loose black waves in profile against a blue backdrop",
+    "width": 1187,
+    "height": 1800
+  },
+  "look-3.jpg": {
+    "source": "https://unsplash.com/photos/woman-wearing-white-top-qXzOsNZP7mA",
+    "author": "Jude Infantini",
+    "alt": "Woman with long, defined dark curls and a pale pink shirt",
+    "width": 1286,
+    "height": 1800
+  },
+  "look-4.jpg": {
+    "source": "https://unsplash.com/photos/a-man-with-a-beard-and-a-checkered-shirt-OmlPIy03PGk",
+    "author": "Amir Javadzadeh",
+    "alt": "Profile of a man with a high fade, swept-up top and short beard",
+    "width": 1350,
+    "height": 1800
+  },
+  "look-5.jpg": {
+    "source": "https://unsplash.com/photos/man-in-white-collared-shirt-5st86wYikQQ",
+    "author": "Damian Barczak",
+    "alt": "Man with a neat full beard, textured quiff and faded sides in sunlight",
+    "width": 1179,
+    "height": 1800
+  },
+  "look-7.jpg": {
+    "source": "https://unsplash.com/photos/a-woman-with-an-afro-standing-in-front-of-a-red-background-HyoTmwZQwWU",
+    "author": "LOLA AZIZADA",
+    "alt": "Woman with a full, rounded afro and black blazer against a deep red background",
+    "width": 1200,
+    "height": 1800
+  },
+  "look-8.jpg": {
+    "source": "https://unsplash.com/photos/woman-in-black-and-white-plaid-shirt-with-red-hair-wyIhIr7truk",
+    "author": "Ivy Shirn",
+    "alt": "Person with a windswept copper-red bob in a lilac roll-neck and checked coat",
+    "width": 1200,
+    "height": 1800
+  },
+  "look-9.jpg": {
+    "source": "https://unsplash.com/photos/red-nails-beautifully-displayed-on-a-hand-EXVM7w4b_lo",
+    "author": "photo koala",
+    "alt": "Two hands with short, glossy red nails in sunlight",
+    "width": 1200,
+    "height": 1800
+  },
+  "post-balayage-care.jpg": {
+    "source": "https://unsplash.com/photos/woman-in-red-shirt-leaning-on-white-wall-NYpC-nLLxQw",
+    "author": "mayank sharma",
+    "alt": "Woman with long, glossy brown hair with golden balayage in a burgundy top",
+    "width": 1800,
+    "height": 1350
+  },
+  "post-first-fade.jpg": {
+    "source": "https://unsplash.com/photos/man-cutting-hair-of-man-CCTCHXEsan8",
+    "author": "John Arano",
+    "alt": "Barber using clippers to fade the back of a client's hair",
+    "width": 1800,
+    "height": 1202
+  },
+  "post-curl-routine.jpg": {
+    "source": "https://unsplash.com/photos/womens-red-scoop-neck-shirt-UgVxbEyOESw",
+    "author": "Brooks Leibee",
+    "alt": "Woman with shoulder-length natural curls in a rust jumper against a pale wall",
+    "width": 1800,
+    "height": 1013
+  },
+  "post-winter-scalp.jpg": {
+    "source": "https://unsplash.com/photos/clear-glass-bottle-with-brown-liquid-2c1orP6z2eo",
+    "author": "Kadarius Seegars",
+    "alt": "Unlabelled amber glass dropper bottle of oil on a marble surface",
+    "width": 1800,
+    "height": 1200
+  },
+  "post-brow-guide.jpg": {
+    "source": "https://unsplash.com/photos/left-human-eye-eq5cI5INUp0",
+    "author": "Andriyko Podilnyk",
+    "alt": "Close-up of a groomed dark eyebrow and brown eye",
+    "width": 1800,
+    "height": 1407
+  },
+  "svc-braids.jpg": {
+    "source": "https://unsplash.com/photos/a-person-with-long-hair-gbN5g9ifbqs",
+    "author": "Jabari Timothy",
+    "alt": "Woman with long honey-brown box braids looking over her shoulder",
+    "width": 1200,
+    "height": 1800
+  },
+  "look-6.jpg": {
+    "source": "https://unsplash.com/photos/woman-in-white-crew-neck-shirt-POtlM7Oa0mE",
+    "author": "Evgeny Bauder",
+    "alt": "Woman with red lipstick, winged eyeliner and golden hair tied back with loose strands",
+    "width": 1350,
+    "height": 1800
+  }
+}
