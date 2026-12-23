@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import { ContactForm } from "@/components/contact-form";
 import { Hours } from "@/components/hours";
 import { SalonMap } from "@/components/map";
 import { PageIntro, Photo } from "@/components/ui";
-import { CONSENT_COOKIE } from "@/lib/consent";
 import { formatTime } from "@/lib/format";
-import { getSettings } from "@/lib/settings";
-import { nowIn, weekdayOf } from "@/lib/time";
+import { salon } from "@/content/salon";
+import { hoursOn, salonNow } from "@/lib/booking/availability";
 
 export const metadata: Metadata = {
   title: "Contact, opening hours and directions",
@@ -15,10 +13,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default async function ContactPage() {
-  const s = getSettings();
-  const now = nowIn(s.timeZone);
-  const today = s.openingHours[weekdayOf(now.date)];
+// "Open now" has to be right to the minute.
+export const dynamic = "force-dynamic";
+
+export default function ContactPage() {
+  const s = salon;
+  const now = salonNow();
+  const today = hoursOn(now.date);
   const open = today && now.minute >= today.open && now.minute < today.close;
   const address = [s.street, s.city, s.postcode].filter(Boolean).join(", ");
   return (
@@ -33,7 +34,7 @@ export default async function ContactPage() {
         <section><h2 className="display mb-6 text-heading">Send a message</h2><ContactForm /></section>
       </div>
       <div className="wrap grid gap-5 pb-24 lg:grid-cols-2">
-        <SalonMap latitude={s.latitude} longitude={s.longitude} address={address} allowed={(await cookies()).get(CONSENT_COOKIE)?.value === "all"} />
+        <SalonMap latitude={s.latitude} longitude={s.longitude} address={address} />
         <div className="relative min-h-[26rem] max-lg:order-first"><Photo src="/images/contact.jpg" alt="Salon reception desk with fresh flowers, styling chairs and arched mirrors" sizes="(min-width: 1024px) 48vw, 100vw" /></div>
       </div>
     </>

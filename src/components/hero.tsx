@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CATEGORIES, type Service } from "@/db/schema";
+import { CATEGORIES, type Service } from "@/content/types";
 import { DEPARTMENTS } from "@/lib/departments";
 import { Dropdown } from "./dropdown";
 import { HairCurtain } from "./hair-curtain";

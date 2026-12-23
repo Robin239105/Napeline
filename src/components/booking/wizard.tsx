@@ -4,10 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useRef, useState, useTransition } from "react";
-import type { Category } from "@/db/schema";
-import { book, type Result } from "@/lib/booking/actions";
+import { useRef, useState } from "react";
+import type { Category } from "@/content/types";
+import type { Now } from "@/lib/booking/availability";
+import { checkForm } from "@/lib/form-check";
 import { formatDate, formatDuration, formatMoney, formatTime } from "@/lib/format";
+import { SampleNote } from "../sample-note";
 import { SlotPicker, type Choice } from "./slot-picker";
 
 export type WizardService = { id: number; category: Category; name: string; summary: string; price: number; priceFrom: boolean; durationMin: number; staffIds: number[] };
@@ -16,8 +18,8 @@ export type WizardStaff = { id: number; name: string; role: string; photo: strin
 
 type Props = {
   services: WizardService[]; addons: WizardAddon[]; team: WizardStaff[]; departments: { id: Category; name: string }[];
-  settings: { locale: string; currency: string; depositPercent: number; cancelWindowHours: number; takesDeposit: boolean };
-  today: string; lastDate: string;
+  settings: { locale: string; currency: string; cancelWindowHours: number };
+  now: Now; lastDate: string;
   initial: { serviceId: number | null; staffId: number | null; date?: string };
 };
 
@@ -45,15 +47,15 @@ function Field({ label, name, error, hint, ...input }: { label: string; error?: 
   );
 }
 
-export function BookingWizard({ services, addons, team, departments, settings, today, lastDate, initial }: Props) {
+export function BookingWizard({ services, addons, team, departments, settings, now, lastDate, initial }: Props) {
   const [step, setStep] = useState(initial.serviceId ? (initial.staffId ? 2 : 1) : 0);
   const [serviceId, setServiceId] = useState(initial.serviceId);
   const [department, setDepartment] = useState<Category>(services.find((s) => s.id === initial.serviceId)?.category ?? "hair");
   const [addonIds, setAddonIds] = useState<number[]>([]);
   const [staffId, setStaffId] = useState(initial.staffId);
   const [slot, setSlot] = useState<Choice | null>(null);
-  const [result, setResult] = useState<Result>({});
-  const [pending, startTransition] = useTransition();
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [bookedFor, setBookedFor] = useState<string | null>(null);
   const top = useRef<HTMLHeadingElement>(null);
   const still = useReducedMotion();
 
@@ -63,18 +65,19 @@ export function BookingWizard({ services, addons, team, departments, settings, t
   const items = service ? [service, ...chosenExtras] : [];
   const total = items.reduce((n, i) => n + i.price, 0);
   const minutes = items.reduce((n, i) => n + i.durationMin, 0);
-  const deposit = settings.takesDeposit ? Math.min(total, Math.round((total * settings.depositPercent) / 100)) : 0;
   const people = team.filter((p) => service?.staffIds.includes(p.id));
-  const person = team.find((p) => p.id === staffId);
+  const person = team.find((p) => p.id === (staffId ?? slot?.staffIds[0]));
   const money = (n: number) => formatMoney(n, settings);
 
-  const go = (to: number) => {
-    setStep(to);
-    setResult({});
+  const toTop = () =>
     requestAnimationFrame(() => {
       top.current?.focus({ preventScroll: true });
       scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
     });
+  const go = (to: number) => {
+    setStep(to);
+    setErrors({});
+    toTop();
   };
   const chooseService = (id: number) => {
     setServiceId(id);
@@ -82,21 +85,37 @@ export function BookingWizard({ services, addons, team, departments, settings, t
     setSlot(null);
     if (staffId && !services.find((s) => s.id === id)!.staffIds.includes(staffId)) setStaffId(null);
   };
-  const submit = (form: FormData) =>
-    startTransition(async () => {
-      const text = (name: string) => String(form.get(name) ?? "");
-      const answer = await book({
-        serviceId: serviceId!, addonIds, staffId, date: slot!.date, start: slot!.start,
-        name: text("name"), email: text("email"), phone: text("phone"), note: text("note"),
-        marketing: form.has("marketing"), agreed: form.has("agreed") as true,
-      });
-      setResult(answer ?? {});
-      const first = answer?.fields && Object.keys(answer.fields)[0];
-      if (first) document.getElementsByName(first)[0]?.focus();
-    });
+  const submit = (form: FormData) => {
+    const wrong = checkForm(form, ["name", "email", "phone", "agreed"]);
+    setErrors(wrong);
+    const [first] = Object.keys(wrong);
+    if (first) return document.getElementsByName(first)[0]?.focus();
+    setBookedFor(String(form.get("name")).trim().split(" ")[0]);
+    toTop();
+  };
 
   const ready = [Boolean(service), true, Boolean(slot), true][step];
   const headings = ["What are you having done?", "Who would you like?", "When suits you?", "Last bit: your details"];
+
+  if (bookedFor && service && slot && person) {
+    return (
+      <div className="wrap grid gap-10 pt-10 pb-20 lg:grid-cols-[1fr_26rem] lg:items-start lg:gap-16 lg:pt-16 lg:pb-28">
+        <div>
+          <h1 ref={top} tabIndex={-1} className="display max-w-[14ch] text-title text-oxblood outline-none">See you on {formatDate(slot.date, settings.locale, { day: "numeric", month: "long" })}, {bookedFor}</h1>
+          <p className="mt-6 max-w-[46ch] text-lead">You&apos;re with {person.name} at {formatTime(slot.start, settings.locale)}. Come as you are, and allow a few minutes to settle in.</p>
+          <p className="mt-8 flex flex-wrap gap-3"><Link href="/contact" className="btn btn-red px-8">Get directions</Link><Link href="/lookbook" className="btn btn-line px-8">Browse the lookbook</Link></p>
+          <div className="mt-10"><SampleNote /></div>
+        </div>
+        <section aria-label="Your booking" className="bg-sky p-6 lg:p-8">
+          <div className="flex items-center gap-4"><span className="relative size-20 shrink-0 overflow-hidden rounded-full bg-white"><Image src={person.photo} alt="" fill sizes="80px" className="object-cover object-[55%_20%]" /></span><p><span className="display block text-2xl leading-tight">{person.name}</span>{person.role}</p></div>
+          <p className="mt-6 border-t border-ink/25 pt-4 font-semibold">{formatDate(slot.date, settings.locale)} at {formatTime(slot.start, settings.locale)}</p>
+          <p>{formatDuration(minutes)}</p>
+          <ul className="mt-4 grid gap-1.5">{items.map((i) => <li key={i.id} className="flex justify-between gap-4"><span>{i.name}</span><span className="tabular-nums">{money(i.price)}</span></li>)}</ul>
+          <p className="mt-4 flex justify-between gap-4 border-t border-ink/25 pt-4 font-semibold tabular-nums"><span>To pay on the day{service.priceFrom && ", from"}</span><span>{money(total)}</span></p>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="wrap grid gap-10 pt-8 pb-20 lg:grid-cols-[1fr_22rem] lg:gap-16 lg:pt-12">
@@ -104,7 +123,7 @@ export function BookingWizard({ services, addons, team, departments, settings, t
         <ol className="flex flex-wrap gap-x-6 gap-y-1">
           {STEPS.map((label, i) => (
             <li key={label}>
-              <button type="button" disabled={i >= step || pending} aria-current={i === step ? "step" : undefined} onClick={() => go(i)}
+              <button type="button" disabled={i >= step} aria-current={i === step ? "step" : undefined} onClick={() => go(i)}
                 className="border-b-2 border-transparent py-2 font-medium text-mute enabled:text-ink enabled:hover:border-sky aria-[current=step]:border-red aria-[current=step]:text-ink">
                 {i + 1}. {label}
               </button>
@@ -159,23 +178,22 @@ export function BookingWizard({ services, addons, team, departments, settings, t
             )}
 
             {step === 2 && service && (
-              <SlotPicker query={new URLSearchParams({ service: String(service.id), addons: addonIds.join(","), ...(staffId && { staff: String(staffId) }) }).toString()} today={today} lastDate={lastDate} locale={settings.locale} initialDate={slot?.date ?? initial.date} value={slot} onChange={setSlot} />
+              <SlotPicker staffIds={staffId ? [staffId] : service.staffIds} duration={minutes} now={now} lastDate={lastDate} locale={settings.locale} initialDate={slot?.date ?? initial.date} value={slot} onChange={setSlot} />
             )}
 
             {step === 3 && (
               <form id="details" noValidate onSubmit={(e) => { e.preventDefault(); submit(new FormData(e.currentTarget)); }} className="grid max-w-xl gap-6">
-                <Field label="Name" name="name" autoComplete="name" required error={result.fields?.name} />
-                <Field label="Email" name="email" type="email" autoComplete="email" required hint="For your confirmation and reminder" error={result.fields?.email} />
-                <Field label="Phone" name="phone" type="tel" autoComplete="tel" required hint="Only if we need to reach you about this visit" error={result.fields?.phone} />
+                <Field label="Name" name="name" autoComplete="name" required error={errors.name} />
+                <Field label="Email" name="email" type="email" autoComplete="email" required hint="Where a confirmation would go" error={errors.email} />
+                <Field label="Phone" name="phone" type="tel" autoComplete="tel" required  error={errors.phone} />
                 <div>
                   <label htmlFor="note" className="font-semibold">Anything we should know? (optional)</label>
                   <p id="note-hint" className="text-[0.95rem] text-mute">Allergies, access needs, or if you&apos;d prefer a quiet appointment</p>
                   <textarea id="note" name="note" rows={3} maxLength={600} aria-describedby="note-hint" className="field mt-1.5" />
                 </div>
                 <div className="grid gap-3">
-                  <label className="grid grid-cols-[1.5rem_1fr] gap-3"><input type="checkbox" name="agreed" required aria-invalid={Boolean(result.fields?.agreed)} className="mt-0.5 size-6 accent-oxblood" /><span>I&apos;ve read the <Link href="/legal/booking-policy" target="_blank" className="link">booking policy</Link>. I can move or cancel free up to {settings.cancelWindowHours} hours before.</span></label>
-                  {result.fields?.agreed && <p className="font-medium text-red-deep">{result.fields.agreed}</p>}
-                  <label className="grid grid-cols-[1.5rem_1fr] gap-3"><input type="checkbox" name="marketing" className="mt-0.5 size-6 accent-oxblood" /><span>Send me the odd email with news and offers (optional)</span></label>
+                  <label className="grid grid-cols-[1.5rem_1fr] gap-3"><input type="checkbox" name="agreed" required aria-invalid={Boolean(errors.agreed)} className="mt-0.5 size-6 accent-oxblood" /><span>I&apos;ve read the <Link href="/legal/booking-policy" target="_blank" className="link">booking policy</Link>. I can move or cancel free up to {settings.cancelWindowHours} hours before.</span></label>
+                  {errors.agreed && <p className="font-medium text-red-deep">{errors.agreed}</p>}
                 </div>
               </form>
             )}
@@ -193,19 +211,19 @@ export function BookingWizard({ services, addons, team, departments, settings, t
               {slot && <p className="font-semibold">{formatDate(slot.date, settings.locale)} at {formatTime(slot.start, settings.locale)}</p>}
               <dl className="mt-5 grid grid-cols-[1fr_auto] gap-y-1 border-t border-ink/25 pt-4 tabular-nums">
                 <dt className="font-semibold">Total{service.priceFrom && " from"}</dt><dd className="text-right font-semibold">{money(total)}</dd>
-                {deposit > 0 && <><dt>Deposit today</dt><dd className="text-right">{money(deposit)}</dd><dt>On the day</dt><dd className="text-right">{money(total - deposit)}</dd></>}
+                <dt className="col-span-2">Pay in the salon on the day</dt>
               </dl>
             </>
           ) : <p className="mt-3">Pick a service to see the price and length here.</p>}
         </div>
-        {result.error && <p role="alert" className="border-l-4 border-red bg-white p-4 font-medium lg:mt-4">{result.error}</p>}
+        {Object.keys(errors).length > 0 && <p role="alert" className="border-l-4 border-red bg-white p-4 font-medium lg:mt-4">Please check the highlighted details.</p>}
         <div className="z-10 grid gap-2 max-lg:sticky max-lg:bottom-0 max-lg:-mx-5 max-lg:bg-porcelain max-lg:px-5 max-lg:py-3 lg:mt-4">
           {step < 3 ? (
             <button type="button" disabled={!ready} onClick={() => go(step + 1)} className="btn btn-red w-full text-lg disabled:bg-[#8d7a80] disabled:opacity-100">{["Choose a person", "Choose a time", slot ? "Continue" : "Pick a time to continue"][step]}</button>
           ) : (
-            <button form="details" disabled={pending} className="btn btn-red w-full text-lg">{pending ? "Holding your time…" : deposit > 0 ? `Pay ${money(deposit)} deposit` : "Confirm booking"}</button>
+            <button form="details" className="btn btn-red w-full text-lg">Confirm booking</button>
           )}
-          {step > 0 && <button type="button" disabled={pending} onClick={() => go(step - 1)} className="btn w-full hover:underline max-lg:hidden">Back</button>}
+          {step > 0 && <button type="button" onClick={() => go(step - 1)} className="btn w-full hover:underline max-lg:hidden">Back</button>}
         </div>
       </aside>
     </div>

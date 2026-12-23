@@ -1,6 +1,6 @@
-import type { SettingsData } from "@/lib/settings-schema";
+import type { Salon } from "@/content/salon";
 import { SOCIALS } from "./social-icon";
-import { siteUrl } from "@/lib/payments";
+import { siteUrl } from "@/lib/site-url";
 import { toHHMM } from "@/lib/time";
 
 export function JsonLd({ data }: { data: object }) {
@@ -11,7 +11,7 @@ export function JsonLd({ data }: { data: object }) {
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 export const businessId = () => `${siteUrl()}/#business`;
 
-export function businessSchema(s: SettingsData) {
+export function businessSchema(s: Salon) {
   return {
     "@type": ["HairSalon", "BeautySalon"],
     "@id": businessId(),

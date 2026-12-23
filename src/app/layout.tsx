@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Ysabeau } from "next/font/google";
-import { siteUrl } from "@/lib/payments";
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const ysabeau = Ysabeau({ subsets: ["latin", "latin-ext"], variable: "--font-ysabeau", display: "swap" });
 const hanken = Hanken_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-hanken", display: "swap" });
-
-// Every page reads live salon data from a local database, so nothing is frozen at build time.
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),

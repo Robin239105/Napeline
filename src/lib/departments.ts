@@ -1,4 +1,4 @@
-import type { Category } from "@/db/schema";
+import type { Category } from "@/content/types";
 
 export const DEPARTMENTS: Record<Category, { name: string; title: string; seoTitle: string; description: string; intro: string; image: string; alt: string; note: { heading: string; body: string } }> = {
   hair: {

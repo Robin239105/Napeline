@@ -1,6 +1,6 @@
-import type { SettingsData } from "./settings-schema";
+import type { Salon } from "@/content/salon";
 
-type Locale = Pick<SettingsData, "locale" | "currency">;
+type Locale = Pick<Salon, "locale" | "currency">;
 
 export function formatMoney(minor: number, { locale, currency }: Locale) {
   const digits = currencyDigits(currency);

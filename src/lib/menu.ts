@@ -1,13 +1,13 @@
 import "server-only";
 import { priceLabel } from "@/components/ui";
-import { CATEGORIES } from "@/db/schema";
+import { CATEGORIES } from "@/content/types";
 import { listLooks, listServices, listStaff } from "./content";
 import { DEPARTMENTS } from "./departments";
 import { formatDuration } from "./format";
-import type { SettingsData } from "./settings-schema";
+import type { Salon } from "@/content/salon";
 
 /** Only what the menus show, because this is sent with every page. */
-export function menuData(settings: SettingsData) {
+export function menuData(settings: Salon) {
   const services = listServices();
   return {
     departments: CATEGORIES.map((c) => ({
@@ -20,7 +20,7 @@ export function menuData(settings: SettingsData) {
     })).filter((d) => d.services.length > 0),
     team: listStaff().filter((s) => s.photo).slice(0, 7).map((s) => ({ slug: s.slug, name: s.name, role: s.role, photo: s.photo })),
     looks: listLooks().slice(0, 7).map(({ look, service }) => ({
-      id: look.id, title: look.title, image: look.image, href: service?.active ? `/services/${service.slug}` : "/lookbook", service: service?.active ? service.name : null,
+      id: look.id, title: look.title, image: look.image, href: `/services/${service.slug}`, service: service.name,
     })),
   };
 }

@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Post, Service } from "@/db/schema";
+import type { Post, Service } from "@/content/types";
 import { formatDate, formatDuration, formatMoney } from "@/lib/format";
-import type { SettingsData } from "@/lib/settings-schema";
+import type { Salon } from "@/content/salon";
 import { breadcrumbSchema, JsonLd } from "./json-ld";
 
-type Money = Pick<SettingsData, "locale" | "currency">;
+type Money = Pick<Salon, "locale" | "currency">;
 
 /** Fills its positioned parent. */
 export function Photo({ src, alt, sizes, preload, className = "" }: { src: string; alt: string; sizes: string; preload?: boolean; className?: string }) {

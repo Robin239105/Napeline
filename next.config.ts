@@ -13,13 +13,12 @@ const csp = [
   "frame-src https://www.openstreetmap.org",
   "frame-ancestors 'none'",
   "base-uri 'self'",
-  "form-action 'self' https://checkout.stripe.com",
+  "form-action 'self'",
   "object-src 'none'",
 ].join("; ");
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  serverExternalPackages: ["better-sqlite3"],
   images: { formats: ["image/avif", "image/webp"] },
   // The on-disk dev cache stalls for tens of seconds while compacting on slower drives.
   experimental: { turbopackFileSystemCacheForDev: false },

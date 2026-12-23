@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fits, freeStarts, intersect } from "./slots";
-import { nowIn, toInstant } from "../time";
+import { nowIn } from "../time";
 
 const base = { shifts: [{ start: 540, end: 720 }], busy: [], duration: 60, buffer: 0 };
 
@@ -28,14 +28,9 @@ describe("freeStarts", () => {
   });
 });
 
-describe("toInstant", () => {
-  it("follows daylight saving", () => {
-    expect(new Date(toInstant("2026-01-10", 600, "Europe/London")).toISOString()).toBe("2026-01-10T10:00:00.000Z");
-    expect(new Date(toInstant("2026-07-10", 600, "Europe/London")).toISOString()).toBe("2026-07-10T09:00:00.000Z");
-    expect(new Date(toInstant("2026-03-29", 600, "Europe/London")).toISOString()).toBe("2026-03-29T09:00:00.000Z");
-    expect(new Date(toInstant("2026-07-10", 600, "America/New_York")).toISOString()).toBe("2026-07-10T14:00:00.000Z");
-  });
-  it("round-trips through the salon clock", () => {
-    expect(nowIn("Asia/Dubai", toInstant("2026-05-01", 5, "Asia/Dubai"))).toEqual({ date: "2026-05-01", minute: 5 });
+describe("nowIn", () => {
+  it("follows the salon's clock through daylight saving", () => {
+    expect(nowIn("Europe/London", Date.parse("2026-01-10T10:00:00Z"))).toEqual({ date: "2026-01-10", minute: 600 });
+    expect(nowIn("Europe/London", Date.parse("2026-07-10T23:30:00Z"))).toEqual({ date: "2026-07-11", minute: 30 });
   });
 });

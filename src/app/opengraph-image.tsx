@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
-import { getSettings } from "@/lib/settings";
+import { salon } from "@/content/salon";
 
 export const alt = "Hair, barber and beauty. Good hair, right down to the nape.";
 export const size = { width: 1200, height: 630 };
@@ -12,7 +12,7 @@ export default async function OpengraphImage() {
     readFile(path.join(process.cwd(), "src/assets/ysabeau-600.ttf")),
     readFile(path.join(process.cwd(), "public/images/hero.jpg"), "base64"),
   ]);
-  const { salonName } = getSettings();
+  const { salonName } = salon;
   return new ImageResponse(
     (
       <div style={{ display: "flex", width: "100%", height: "100%", background: "#5a0f22", color: "white", fontFamily: "Ysabeau" }}>

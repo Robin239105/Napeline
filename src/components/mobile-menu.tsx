@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import type { MenuData } from "@/lib/menu";
 import { Logo } from "./logo";
 
-const LINKS = [["Team", "/team"], ["Lookbook", "/lookbook"], ["Journal", "/journal"], ["About", "/about"], ["Contact", "/contact"], ["My booking", "/find-booking"]] as const;
+const LINKS = [["Team", "/team"], ["Lookbook", "/lookbook"], ["Journal", "/journal"], ["About", "/about"], ["Contact", "/contact"], ["Questions", "/faq"]] as const;
 
 /** Below desktop: a full-screen menu where picking a department's photo swaps the list under it. */
 export function MobileMenu({ data, name, phone, path }: { data: MenuData; name: string; phone: string; path: string }) {

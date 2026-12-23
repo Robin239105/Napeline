@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { useState } from "react";
-import type { Category } from "@/db/schema";
+import type { Category } from "@/content/types";
 
 type Look = { id: number; title: string; category: Category; image: string; alt: string; service: { slug: string; name: string } | null; staff: { slug: string; name: string } | null };
 const FILTERS = [["all", "Everything"], ["hair", "Hair"], ["barber", "Barber"], ["beauty", "Beauty"]] as const;

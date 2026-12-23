@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BookBand, Crumbs, Photo, PriceList } from "@/components/ui";
-import { CATEGORIES, type Category } from "@/db/schema";
+import { CATEGORIES, type Category } from "@/content/types";
 import { listLooks, listServices } from "@/lib/content";
 import { DEPARTMENTS } from "@/lib/departments";
-import { getSettings } from "@/lib/settings";
+import { salon } from "@/content/salon";
 
 const parse = (value: string) => CATEGORIES.find((c) => c === value) as Category | undefined;
+
+export const generateStaticParams = () => CATEGORIES.map((category) => ({ category }));
 
 export async function generateMetadata({ params }: PageProps<"/[category]">): Promise<Metadata> {
   const category = parse((await params).category);
@@ -19,7 +21,7 @@ export default async function DepartmentPage({ params }: PageProps<"/[category]"
   const category = parse((await params).category);
   if (!category) notFound();
   const d = DEPARTMENTS[category];
-  const s = getSettings();
+  const s = salon;
   const looks = listLooks().filter((l) => l.look.category === category).slice(0, 3);
   return (
     <>

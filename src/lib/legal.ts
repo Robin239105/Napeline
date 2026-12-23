@@ -1,44 +1,33 @@
-import type { SettingsData } from "./settings-schema";
+import type { Salon } from "@/content/salon";
 
 /** Plain-language starting points. Have them checked for your country before launch. */
-export function legalPages(s: SettingsData): Record<string, { title: string; description: string; updated: string; body: string }> {
+export function legalPages(s: Salon): Record<string, { title: string; description: string; updated: string; body: string }> {
   const address = [s.salonName, s.street, s.city, s.postcode].filter(Boolean).join(", ");
   const updated = "2026-12-22";
   return {
     privacy: {
-      title: "Privacy notice", updated, description: `What ${s.salonName} collects when you book or write to us, why, how long we keep it, and your rights.`,
-      body: `${address} ("we") is responsible for your personal data. For anything about privacy, write to ${s.email}.
+      title: "Privacy notice", updated, description: `What happens to what you type on the ${s.salonName} website, and your rights.`,
+      body: `${address} ("we") runs this website. For anything about privacy, write to ${s.email}.
 
-## What we collect
+## Forms
 
-- **When you book:** your name, email, phone number, the appointment and anything you add in the notes
-- **When you pay a deposit:** the amount and a payment reference. Your card details go straight to our payment provider, Stripe, and we never see them
-- **When you visit:** short notes that help us look after you, such as colour formulas or patch test dates
-- **When you write to us:** your message and contact details
-- **When you use the site:** your IP address is held briefly in memory to stop abuse of our forms
+The booking and message forms work entirely in your browser. What you type isn't sent to us, isn't saved, and is gone when you close or reload the page.
 
-## Why we use it
+## Visiting the site
 
-- To provide the appointment you asked for (performance of a contract)
-- To keep accounts and tax records (legal obligation)
-- To prevent abuse and improve how we run the salon (legitimate interests)
-- To send news and offers, only if you ticked the box (consent, which you can withdraw at any time)
+We don't use analytics, advertising or tracking. Like any website, our hosting provider, Vercel, sees your IP address and basic request details while it delivers the pages, and may keep short-lived logs for security.
 
-If you tell us about an allergy or health condition, we use it only to treat you safely, and only with your explicit consent.
+## The map
 
-## Who we share it with
+If you allow maps, your browser loads one from OpenStreetMap, which then sees your IP address. Nothing is loaded from them until you agree.
 
-We use service providers for payments (Stripe), email delivery and website hosting. They may only act on our instructions. We don't sell your data and we don't use it for advertising. If a provider handles data outside your country, we rely on approved safeguards such as standard contractual clauses.
+## Links to other sites
 
-## How long we keep it
-
-- Client and appointment records: three years after your last visit
-- Payment and accounting records: as long as tax law requires, usually six years
-- Messages: twelve months
+Social media and map links lead to services with their own privacy policies.
 
 ## Your rights
 
-You can ask to see your data, correct it, delete it, move it elsewhere, or object to how we use it. Email ${s.email} and we'll answer within one month. If you're unhappy with our answer, you can complain to your data protection authority. In the UK that's the Information Commissioner's Office.`,
+You can ask what we hold about you, and have it corrected or deleted. Email ${s.email} and we'll answer within one month. If you're unhappy with our answer, you can complain to your data protection authority. In the UK that's the Information Commissioner's Office.`,
     },
     cookies: {
       title: "Cookies", updated, description: "The small number of cookies this site uses, what each one does, and how to change your choice.",
@@ -47,17 +36,12 @@ You can ask to see your data, correct it, delete it, move it elsewhere, or objec
 ## Essential
 
 - **napeline_consent:** remembers your cookie choice for six months
-- **napeline_session:** keeps salon staff signed in to the admin area for up to 14 days. Visitors never receive it
 
-These are needed for the site to work, so they don't require consent.
+It only stores that choice, so it doesn't require consent.
 
 ## Embedded map
 
 If you allow maps, our contact page loads a map from OpenStreetMap. Your browser then contacts their servers, which see your IP address and may set their own cookies. Until you agree, nothing is loaded from them.
-
-## Payments
-
-If you pay a deposit, you're taken to Stripe's own checkout page, which uses cookies for security and fraud prevention under Stripe's policy.
 
 ## Changing your mind
 
@@ -69,7 +53,7 @@ Choose "Cookie settings" at the bottom of any page.`,
 
 ## Bookings
 
-Your booking is confirmed when you see the confirmation page${s.depositPercent > 0 ? " after paying your deposit" : ""}. Please check the details and tell us quickly if something is wrong. Our booking policy covers deposits, changes and cancellations, and is part of these terms.
+Your booking is confirmed when you see the confirmation page. Please check the details and tell us quickly if something is wrong. Our booking policy covers changes and cancellations, and is part of these terms.
 
 ## Prices
 
@@ -77,7 +61,7 @@ Prices are in ${s.currency} and include tax. Where a price says "from", the fina
 
 ## Your safety and ours
 
-Tell us about allergies, skin conditions, recent treatments, medication or pregnancy before your service. We may refuse or postpone a treatment if it wouldn't be safe, or if a required patch test hasn't been done. In that case we'll move your booking or refund your deposit.
+Tell us about allergies, skin conditions, recent treatments, medication or pregnancy before your service. We may refuse or postpone a treatment if it wouldn't be safe, or if a required patch test hasn't been done. In that case we'll move your booking at no charge.
 
 ## If something isn't right
 
@@ -96,19 +80,17 @@ The text, design and logo belong to ${s.salonName}. You may share links and shor
 These terms are governed by the law of the place where the salon is located. If you're a consumer, you keep any protection your local law gives you.`,
     },
     "booking-policy": {
-      title: "Deposits, changes and cancellations", updated, description: `How deposits work at ${s.salonName}, and what happens if you move, cancel, run late or miss an appointment.`,
+      title: "Changes and cancellations", updated, description: `What happens at ${s.salonName} if you move, cancel, run late or miss an appointment.`,
       body: `We've tried to make this fair to you and to the person whose time you've booked.
 
-## Deposits
+## Paying
 
-${s.depositPercent > 0 ? `Online bookings need a deposit of ${s.depositPercent}% of the price. It comes off your bill on the day.` : "We don't currently take a deposit for online bookings."}
+There's nothing to pay when you book. You pay in the salon on the day.
 
 ## Moving or cancelling
 
-- **${s.cancelWindowHours} hours or more before:** move it or cancel it online for free. If you cancel, we refund the deposit in full to the card you used
-- **Less than ${s.cancelWindowHours} hours before:** the deposit isn't refundable. Call us on ${s.phone} and we'll help if we can
-
-Refunds leave us straight away. Banks usually take 5 to 10 days to show them.
+- **${s.cancelWindowHours} hours or more before:** move it or cancel it for free. Call us on ${s.phone} or send a message
+- **Less than ${s.cancelWindowHours} hours before:** please call, so we have a chance of offering the time to someone else
 
 ## Running late
 
@@ -116,11 +98,11 @@ Up to ten minutes is usually fine. If you're later, we may need to shorten the s
 
 ## Missed appointments
 
-If you don't come and don't let us know, we keep the deposit. After two missed appointments we may ask for full payment when you book.
+If you can't come, please let us know. After two missed appointments we may ask you to pay when you book.
 
 ## If we need to change something
 
-Illness and emergencies happen to us too. We'll contact you as early as we can, offer another time or person, or refund your deposit in full.
+Illness and emergencies happen to us too. We'll contact you as early as we can, and offer another time or person.
 
 ## Your legal rights
 

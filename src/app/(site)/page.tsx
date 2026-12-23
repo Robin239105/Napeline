@@ -6,12 +6,12 @@ import { ShadeMirror } from "@/components/home/shade-mirror";
 import { TimeComb } from "@/components/home/time-comb";
 import { Voices } from "@/components/home/voices";
 import { Photo, PostTeaser, priceLabel } from "@/components/ui";
-import { CATEGORIES } from "@/db/schema";
-import { hoursOn, listPosts, listReviews, listServices, listStaff, nextOpenings } from "@/lib/content";
+import { CATEGORIES } from "@/content/types";
+import { listPosts, listReviews, listServices, listStaff, nextOpenings } from "@/lib/content";
 import { DEPARTMENTS } from "@/lib/departments";
 import { formatDate, formatDuration, formatMoney, formatTime } from "@/lib/format";
-import { getSettings } from "@/lib/settings";
-import { nowIn } from "@/lib/time";
+import { salon } from "@/content/salon";
+import { hoursOn, salonNow } from "@/lib/booking/availability";
 
 export const metadata: Metadata = {
   title: { absolute: "Napeline | Hair salon, barber and beauty studio in London" },
@@ -20,12 +20,12 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const s = getSettings();
+  const s = salon;
   const services = listServices();
   const team = listStaff();
   const reviews = listReviews();
   const featured = services.filter((x) => x.featured);
-  const today = nowIn(s.timeZone).date;
+  const today = salonNow().date;
   const hours = hoursOn(today);
   const colour = services.find((x) => x.slug === "full-colour");
   const openings = featured.flatMap((service) => nextOpenings(service, 1).map((o) => ({ ...o, service, person: team.find((p) => p.id === o.staffId) }))).slice(0, 4);
@@ -109,8 +109,8 @@ export default function Home() {
             <ol className="mt-10 grid gap-x-8 gap-y-5 text-ink sm:grid-cols-3">
               {[
                 ["Choose", "Pick a service and a person, or let us match you with whoever is free first."],
-                ["Hold your time", s.depositPercent > 0 ? `A ${s.depositPercent}% deposit keeps your chair and comes off the bill. Move or cancel free up to ${s.cancelWindowHours} hours before.` : `Your chair is yours straight away. Move or cancel free up to ${s.cancelWindowHours} hours before.`],
-                ["Turn up", "We email a reminder before your visit, with a link to change it if life gets in the way."],
+                ["Hold your time", `Your chair is yours straight away, with nothing to pay until the day. Move or cancel free up to ${s.cancelWindowHours} hours before.`],
+                ["Turn up", "Sit down, tell us what you have in mind, and we agree the plan before any scissors come out."],
               ].map(([title, body]) => <li key={title} className="border-t-2 border-oxblood pt-4"><h3 className="display text-2xl text-oxblood">{title}</h3><p className="mt-1.5">{body}</p></li>)}
             </ol>
             <p className="mt-10 flex flex-wrap gap-3"><Link href="/book" className="btn btn-red px-8 text-lg">Book an appointment</Link><Link href="/contact" className="btn btn-line px-8 text-lg">Get directions</Link></p>

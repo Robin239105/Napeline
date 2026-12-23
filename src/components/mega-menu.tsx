@@ -96,7 +96,7 @@ function ServicesPanel({ data }: { data: MenuData }) {
             </section>
           ))}
         </div>
-        <div className="flex flex-wrap gap-x-8"><More href="/services">Full price list</More><More href="/find-booking">Find my booking</More></div>
+        <div className="flex flex-wrap gap-x-8"><More href="/services">Full price list</More><More href="/faq">Questions</More></div>
       </div>
       <div className="relative min-h-[30rem] overflow-hidden bg-oxblood-deep">
         {shown.map((p) => (

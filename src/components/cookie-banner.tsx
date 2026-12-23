@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { writeConsent, type Consent } from "@/lib/consent";
+import { useConsent, writeConsent, type Consent } from "@/lib/consent";
 
 const OPEN_EVENT = "napeline:cookie-settings";
 
@@ -14,23 +14,24 @@ export function CookieSettingsButton({ className }: { className?: string }) {
   );
 }
 
-export function CookieBanner({ initial }: { initial: Consent | null }) {
-  const [open, setOpen] = useState(initial === null);
+export function CookieBanner() {
+  const consent = useConsent();
+  const [reopened, setReopened] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     const show = () => {
-      setOpen(true);
+      setReopened(true);
       requestAnimationFrame(() => heading.current?.focus());
     };
     addEventListener(OPEN_EVENT, show);
     return () => removeEventListener(OPEN_EVENT, show);
   }, []);
 
-  if (!open) return null;
+  if (consent !== null && !reopened) return null;
   const choose = (value: Consent) => {
     writeConsent(value);
-    setOpen(false);
+    setReopened(false);
   };
   return (
     <section aria-labelledby="cookie-title" className="fixed inset-x-3 bottom-3 z-50 max-w-md rounded-xl bg-white p-5 shadow-[0_12px_48px_rgb(38_9_15/0.28)] sm:right-5 sm:left-auto sm:bottom-5">

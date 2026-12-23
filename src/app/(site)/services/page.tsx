@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BookBand, PageIntro, PriceList } from "@/components/ui";
-import { CATEGORIES } from "@/db/schema";
+import { CATEGORIES } from "@/content/types";
 import { listAddons, listServices } from "@/lib/content";
 import { DEPARTMENTS } from "@/lib/departments";
 import { formatDuration, formatMoney } from "@/lib/format";
-import { getSettings } from "@/lib/settings";
+import { salon } from "@/content/salon";
 
 export const metadata: Metadata = {
   title: "Services and prices",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  const s = getSettings();
+  const s = salon;
   return (
     <>
       <PageIntro trail={[{ name: "Services", href: "/services" }]} title="The whole price list">

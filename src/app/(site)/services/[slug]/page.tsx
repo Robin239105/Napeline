@@ -3,16 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { businessId, JsonLd } from "@/components/json-ld";
 import { Crumbs, Photo, priceLabel, PriceList } from "@/components/ui";
-import { getService, listServices, listStaff, nextOpenings, staffByService } from "@/lib/content";
+import { getService, listServices, nextOpenings, staffFor } from "@/lib/content";
 import { DEPARTMENTS } from "@/lib/departments";
-import { currencyDigits, formatDate, formatDuration, formatMoney, formatTime } from "@/lib/format";
-import { siteUrl } from "@/lib/payments";
-import { getSettings } from "@/lib/settings";
+import { currencyDigits, formatDate, formatDuration, formatTime } from "@/lib/format";
+import { siteUrl } from "@/lib/site-url";
+import { salon } from "@/content/salon";
+
+export const generateStaticParams = () => listServices().map(({ slug }) => ({ slug }));
 
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const service = getService((await params).slug);
   if (!service) return {};
-  const s = getSettings();
+  const s = salon;
   const title = `${service.name} in ${s.city}, ${priceLabel(service, s)}`;
   return { title, description: service.summary, alternates: { canonical: `/services/${service.slug}` }, openGraph: { title, description: service.summary, images: service.image ? [service.image] : undefined } };
 }
@@ -20,9 +22,9 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
   const service = getService((await params).slug);
   if (!service) notFound();
-  const s = getSettings();
+  const s = salon;
   const d = DEPARTMENTS[service.category];
-  const people = listStaff().filter((p) => staffByService()[service.id]?.includes(p.id));
+  const people = staffFor(service);
   const openings = nextOpenings(service);
   const others = listServices(service.category).filter((x) => x.id !== service.id).slice(0, 3);
   return (
@@ -58,7 +60,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           </ul>
         </section>
       )}
-      <section className="bg-sky-soft"><div className="wrap grid gap-6 py-14 md:grid-cols-2 lg:py-20"><h2 className="display text-heading">Your deposit and your time</h2><p className="max-w-[56ch]">{s.depositPercent > 0 && `You pay ${s.depositPercent}% (${formatMoney(Math.round((service.price * s.depositPercent) / 100), s)}) to hold your place, and it comes off the bill. `}Move or cancel free up to {s.cancelWindowHours} hours before. <Link href="/legal/booking-policy" className="link">Read the booking policy</Link></p></div></section>
+      <section className="bg-sky-soft"><div className="wrap grid gap-6 py-14 md:grid-cols-2 lg:py-20"><h2 className="display text-heading">Changing your mind</h2><p className="max-w-[56ch]">There&apos;s nothing to pay until the day. Move or cancel free up to {s.cancelWindowHours} hours before. <Link href="/legal/booking-policy" className="link">Read the booking policy</Link></p></div></section>
       {others.length > 0 && <section aria-labelledby="also" className="wrap py-16 lg:py-24"><h2 id="also" className="display mb-6 text-heading">Also in {d.name.toLowerCase()}</h2><PriceList services={others} money={s} /></section>}
       <JsonLd data={{ "@type": "Service", name: service.name, serviceType: service.name, description: service.summary, url: `${siteUrl()}/services/${service.slug}`, provider: { "@id": businessId() }, areaServed: s.city,
         offers: { "@type": "Offer", url: `${siteUrl()}/book?service=${service.slug}`, priceSpecification: { "@type": "PriceSpecification", priceCurrency: s.currency, [service.priceFrom ? "minPrice" : "price"]: service.price / 10 ** currencyDigits(s.currency) } } }} />

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageIntro, Photo, PostTeaser } from "@/components/ui";
 import { listPosts } from "@/lib/content";
 import { formatDate } from "@/lib/format";
-import { getSettings } from "@/lib/settings";
+import { salon } from "@/content/salon";
 
 export const metadata: Metadata = {
   title: "Journal: hair, barbering and beauty advice",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function JournalPage() {
   const [lead, ...rest] = listPosts();
-  const { locale } = getSettings();
+  const { locale } = salon;
   return (
     <>
       <PageIntro trail={[{ name: "Journal", href: "/journal" }]} title="Advice from the chair"><p>The things we end up explaining every week, written down by the people who do the work.</p></PageIntro>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BookBand, PageIntro, Photo } from "@/components/ui";
-import { getSettings } from "@/lib/settings";
+import { salon } from "@/content/salon";
 
 export const metadata: Metadata = {
   title: "About the salon",
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  const s = getSettings();
+  const s = salon;
   return (
     <>
       <PageIntro trail={[{ name: "About", href: "/about" }]} title="Named after the part you never see"><p>The nape is where a cut ends. It&apos;s the last line we check, and the one most people forget. We think that&apos;s a good way to judge a salon.</p></PageIntro>

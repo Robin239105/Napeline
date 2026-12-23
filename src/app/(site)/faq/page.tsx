@@ -2,23 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { BookBand, PageIntro } from "@/components/ui";
-import { getSettings } from "@/lib/settings";
+import { salon } from "@/content/salon";
 
 export const metadata: Metadata = {
-  title: "Questions about booking, deposits and visits",
-  description: "How deposits work, how to move or cancel, patch tests, running late, children, accessibility and more.",
+  title: "Questions about booking and visits",
+  description: "How to pay, how to move or cancel, patch tests, running late, children, accessibility and more.",
   alternates: { canonical: "/faq" },
 };
 
 export default function FaqPage() {
-  const s = getSettings();
+  const s = salon;
   const groups: { title: string; items: [string, string][] }[] = [
     { title: "Booking and paying", items: [
-      ...(s.depositPercent > 0 ? [["Why do you take a deposit?", `It keeps your chair for you and is fair to the person whose time you've booked. It's ${s.depositPercent}% of the price and comes straight off your bill.`] as [string, string]] : []),
-      ["How do I move or cancel?", `Use the link in your confirmation email, or the Find my booking page. It's free up to ${s.cancelWindowHours} hours before.`],
-      ["What happens if I cancel late?", `Inside ${s.cancelWindowHours} hours we can't refund the deposit, because we usually can't fill the time. If something serious has happened, call us. We're human.`],
-      ["Will you remind me?", "Yes. You get a confirmation straight away and an email reminder before your visit."],
-      ["How do I pay the rest?", "In the salon on the day, by card, phone or cash."],
+      ["Do I pay when I book?", "No. Booking is free and you pay in the salon on the day, by card, phone or cash."],
+      ["How do I move or cancel?", `Call us on ${s.phone} or send a message. It's free up to ${s.cancelWindowHours} hours before.`],
+      ["What happens if I cancel late?", `Inside ${s.cancelWindowHours} hours we usually can't fill the time, so please call as early as you can. If something serious has happened, tell us. We're human.`],
     ] },
     { title: "Before you come", items: [
       ["Do I need a patch test?", "For hair colour, brow tints and lash lifts, yes, at least 48 hours before your first visit. It's free and you don't need an appointment."],

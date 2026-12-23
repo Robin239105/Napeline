@@ -4,12 +4,14 @@ import { Prose } from "@/components/prose";
 import { Crumbs } from "@/components/ui";
 import { formatDate } from "@/lib/format";
 import { legalPages } from "@/lib/legal";
-import { getSettings } from "@/lib/settings";
+import { salon } from "@/content/salon";
 
 const find = (slug: string) => {
-  const pages = legalPages(getSettings());
+  const pages = legalPages(salon);
   return Object.hasOwn(pages, slug) ? pages[slug] : null;
 };
+
+export const generateStaticParams = () => Object.keys(legalPages(salon)).map((slug) => ({ slug }));
 
 export async function generateMetadata({ params }: PageProps<"/legal/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -25,7 +27,7 @@ export default async function LegalPage({ params }: PageProps<"/legal/[slug]">) 
     <div className="wrap pt-8 pb-24">
       <Crumbs trail={[{ name: page.title, href: `/legal/${slug}` }]} />
       <h1 className="display mt-8 max-w-[18ch] text-title text-oxblood lg:mt-12">{page.title}</h1>
-      <p className="mt-4 mb-12 text-mute">Last updated {formatDate(page.updated, getSettings().locale, { day: "numeric", month: "long", year: "numeric" })}</p>
+      <p className="mt-4 mb-12 text-mute">Last updated {formatDate(page.updated, salon.locale, { day: "numeric", month: "long", year: "numeric" })}</p>
       <Prose text={page.body} />
     </div>
   );
